@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base reset ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #0a0a14;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Global scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #111128; }
+::-webkit-scrollbar-thumb { background: #4338ca; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+
+/* ── Glass card ──────────────────────────────────────────────────── */
+.glass {
+  background: rgba(17, 17, 40, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  border-radius: 16px;
+}
+
+.glass-sm {
+  background: rgba(26, 26, 53, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  border-radius: 12px;
+}
+
+/* ── Gradient text ───────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #818cf8 0%, #a78bfa 50%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow effects ────────────────────────────────────────────────── */
+.glow-brand {
+  box-shadow: 0 0 24px rgba(99, 102, 241, 0.35), 0 0 48px rgba(99, 102, 241, 0.15);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.3);
+}
+
+/* ── KPI card hover ──────────────────────────────────────────────── */
+.kpi-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.3);
+}
+
+/* ── Tab button ──────────────────────────────────────────────────── */
+.tab-btn {
+  position: relative;
+  transition: color 0.2s, background 0.2s;
+}
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #22d3ee);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+.tab-btn.active::after { width: 80%; }
+
+/* ── Anomaly badges ──────────────────────────────────────────────── */
+.badge-spike   { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+.badge-amber   { background: rgba(251, 146, 60, 0.15); color: #fb923c; border: 1px solid rgba(251,146,60,0.3); }
+.badge-red     { background: rgba(239, 68, 68, 0.15);  color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
+/* ── Button states ───────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(99,102,241,0.4);
+}
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-secondary {
+  background: rgba(99,102,241,0.12);
+  border: 1px solid rgba(99,102,241,0.35);
+  color: #a5b4fc;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.btn-secondary:hover {
+  background: rgba(99,102,241,0.22);
+  border-color: rgba(99,102,241,0.6);
+  transform: translateY(-1px);
+}
+
+/* ── Shimmer loader ──────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, #1a1a35 25%, #2d2d5e 50%, #1a1a35 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+/* ── Drop zone ───────────────────────────────────────────────────── */
+.dropzone {
+  border: 2px dashed rgba(99,102,241,0.4);
+  border-radius: 14px;
+  transition: border-color 0.25s, background 0.25s;
+}
+.dropzone:hover, .dropzone.active {
+  border-color: #6366f1;
+  background: rgba(99,102,241,0.06);
+}
+
+/* ── Action card ─────────────────────────────────────────────────── */
+.action-card {
+  background: linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.06));
+  border: 1px solid rgba(99,102,241,0.2);
+  border-radius: 14px;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.action-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(99,102,241,0.45);
+  box-shadow: 0 8px 28px rgba(99,102,241,0.2);
+}
+
+/* ── Dot indicator ───────────────────────────────────────────────── */
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-green  { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+.dot-amber  { background: #fb923c; box-shadow: 0 0 6px #fb923c; }
+.dot-red    { background: #f87171; box-shadow: 0 0 6px #f87171; }
+.dot-brand  { background: #818cf8; box-shadow: 0 0 6px #818cf8; }
+
+/* ── Progress ring ───────────────────────────────────────────────── */
+@keyframes spin-ring {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── Typing cursor animation ─────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink { animation: blink 1s step-end infinite; }
